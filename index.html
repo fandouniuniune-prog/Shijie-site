@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>视界 · Android 媒体播放器</title>
+<meta name="description" content="视界是一款为 Android 手机和平板设计的媒体播放器，兼容 TVBox 配置，本体按需装配插件，支持自定义首页、弹幕与 Trakt 追更同步。">
+<link rel="icon" href="assets/app-icon.png">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#151b23; --line:#232c38; --text:#e6edf3; --muted:#8b98a5; --accent:#4cc2a0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:880px;margin:0 auto;padding:56px 22px 80px}
+  header{display:flex;align-items:center;gap:16px}
+  header img{width:72px;height:72px;border-radius:18px}
+  h1{font-size:30px;margin:0 0 4px}
+  .tag{color:var(--muted);margin:0}
+  .lead{margin:32px 0 8px;color:#c6d2de}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 8px}
+  .btn{display:inline-block;padding:11px 20px;border-radius:10px;border:1px solid var(--line);
+       background:var(--panel);color:var(--text);font-weight:600}
+  .btn.primary{background:var(--accent);border-color:transparent;color:#06231b}
+  h2{font-size:19px;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  ul{margin:0;padding-left:20px;color:#c6d2de}
+  li{margin:6px 0}
+  code{background:#1c242e;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:14px;
+       word-break:break-all}
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 0}
+  .shots img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+  .note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:22px 0;color:#c6d2de}
+  footer{margin-top:56px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="assets/app-icon.png" alt="视界 图标">
+    <div>
+      <h1>视界</h1>
+      <p class="tag">Android 手机 / 平板媒体播放器</p>
+    </div>
+  </header>
+
+  <p class="lead">兼容 TVBox 配置，本体按需装配插件：外观、弹幕、站源、播放内核都能单独更新，不必为了改一处界面重装整个应用。支持自定义首页、弹幕与 Trakt 追更同步。</p>
+
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/fandouniuniune-prog/Shijie/releases/latest">下载最新版本</a>
+    <a class="btn" href="https://github.com/fandouniuniune-prog/Shijie">源码仓库</a>
+  </div>
+
+  <h2>特性</h2>
+  <ul>
+    <li>TVBox 配置兼容：粘贴或导入配置地址即可出内容，站源、直播、解析规则同样适用</li>
+    <li>插件化管理：本体轻量，界面（ui）、弹幕、Python / Node / QuickJS 脚本、播放内核独立安装与升级</li>
+    <li>自定义首页：主题包可替换首页布局与配色，支持外部主题目录</li>
+    <li>播放器：ExoPlayer / Media3 内核，手势、倍速、字幕、解码方式可调</li>
+    <li>Trakt 追更同步：剧集进度、评分与收藏双向同步，走 PKCE 授权，包内不含任何密钥</li>
+    <li>备份与恢复：本地备份文件与 WebDAV 云端备份，换机可直接导入</li>
+  </ul>
+
+  <div class="shots">
+    <img src="assets/appearance.webp" alt="主题与外观">
+    <img src="assets/navigation.webp" alt="导航设置">
+    <img src="assets/danmaku.webp" alt="弹幕">
+    <img src="assets/player-settings.webp" alt="播放设置">
+  </div>
+
+  <h2>插件市场</h2>
+  <p>市场是一个公开的 catalog 目录，App 内「插件管理 → 市场」可直接引用该地址：</p>
+  <p><code>https://raw.githubusercontent.com/fandouniuniune-prog/Shijie-market/main/catalog.json</code></p>
+
+  <h2>安装说明</h2>
+  <ul>
+    <li>系统要求 Android 7.0 及以上，已适配手机竖屏与平板 / TV 横屏</li>
+    <li>首次安装需允许「安装未知来源应用」；同一签名可覆盖升级，无需卸载</li>
+    <li>界面文案与部分功能由 ui 插件提供，<b>本体与 ui 都要更新到同一版本</b>才能看到全部变化</li>
+    <li>旧版数据目录（<code>/sdcard/Koreplay/</code>）会在首次启动时自动迁移到 <code>/sdcard/Shijie/</code></li>
+  </ul>
+
+  <h2>Trakt 同步</h2>
+  <p>授权在浏览器内完成，回调落点是本站的 <a href="trakt/callback/">/trakt/callback/</a> 页面；正式版通过已验证的 App Link 直接回到应用，未通过验证的环境会显示一个「打开视界」按钮作为兜底。</p>
+
+  <div class="note">
+    <b>关于内容来源</b><br>
+    本应用只是播放器，不内置、不托管、不分发任何影视资源。所有内容均来自用户自行添加的配置或站源，请确保你使用的资源拥有合法授权。
+  </div>
+
+  <h2>许可与出处</h2>
+  <ul>
+    <li>本体以 AGPL-3.0 发布，衍生分发需同样开源，详见仓库 <code>LICENSE</code> 与 <code>NOTICE</code></li>
+    <li>包名 <code>com.freeplay.mobile</code>，签名与发布均由本项目自有链路完成</li>
+  </ul>
+
+  <footer>
+    视界 · <a href="https://github.com/fandouniuniune-prog/Shijie">GitHub</a> ·
+    <a href="https://github.com/fandouniuniune-prog/Shijie-market">插件市场</a>
+  </footer>
+
+</div>
+</body>
+</html>
